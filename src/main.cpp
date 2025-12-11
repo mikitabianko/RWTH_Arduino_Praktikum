@@ -21,7 +21,6 @@ void draw() {
 }
 
 void setup() {
-  Serial.begin(9600);
   for (int i = 0; i < WIDTH; ++i) arr[i] = -1;
 
   while (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C));
