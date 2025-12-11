@@ -31,20 +31,16 @@ void setup() {
 }
 
 void loop() { 
+  int pot = max(4 * analogRead(2) / HEIGH, 1);
+
+  arr[pos] = pot;
+  pos = (pos + 1) % 128;
+
   currentMillis = millis();  
-  if (currentMillis - startMillis >= 0)  {
-    // auto test = micros();
-    int pot = max(4 * analogRead(2) / HEIGH, 1);
-    // test = micros() - test; //  24
-
-    arr[pos] = pot;
-    pos = (pos + 1) % 128;
-
+  if (currentMillis - startMillis >= 30)  {
     display.clearDisplay();
     draw();
     display.display();
     startMillis = currentMillis;
-    // test = micros() - test; // 20350
-    // Serial.println(test);  
   }
 }
